@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nébula Drive — sua nuvem com espaço ilimitado no seu servidor</title>
+  <meta name="description" content="Nébula Drive é a sua nuvem pessoal com espaço ilimitado sobre canais privados do Telegram: cinema em casa, livros que leem em voz alta, Office online e disco no computador. Tudo no seu servidor, instalado pela nossa equipe, com licença vitalícia por domínio.">
+  <link rel="icon" href="assets/brand/favicon.png">
+  <meta name="theme-color" content="#06080D">
+  <meta property="og:title" content="Nébula Drive — sua nuvem com espaço ilimitado no seu servidor">
+  <meta property="og:description" content="Nuvem pessoal, cinema em casa, livros com voz, Office online e disco no PC — tudo no seu servidor, com a sua conta do Telegram. Instalação completa pela equipe e licença vitalícia por domínio.">
+  <meta property="og:image" content="assets/brand/social-preview.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site/simulador.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('nebula_theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root { --bg:#06080D; --panel:#0E131B; --panel2:#131923; --line:#1C2430; --line2:#283242; --text:#F3F5F8; --muted:#A9B4C2; --em:#34D399; --em2:#10B981; --teal:#2DD4BF; --font:"Inter",system-ui,sans-serif; --display:"Bricolage Grotesque","Inter",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+    html[data-theme="light"] { --bg:#F6F8F7; --panel:#FFFFFF; --panel2:#EFF3F1; --line:#CFD8D4; --line2:#B8C4BF; --text:#0E131B; --muted:#46525F; --em:#047857; --em2:#059669; --teal:#0D9488; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(900px 520px at 12% -4%, rgba(52, 211, 153, 0.09), transparent 60%),
+        radial-gradient(820px 500px at 92% 12%, rgba(45, 212, 191, 0.07), transparent 62%),
+        radial-gradient(1000px 640px at 50% 108%, rgba(16, 185, 129, 0.07), transparent 60%);
+    }
+    html[data-theme="light"] body::before {
+      background:
+        radial-gradient(900px 520px at 12% -4%, rgba(5, 150, 105, 0.08), transparent 60%),
+        radial-gradient(820px 500px at 92% 12%, rgba(13, 148, 136, 0.07), transparent 62%),
+        radial-gradient(1000px 640px at 50% 108%, rgba(4, 120, 87, 0.06), transparent 60%);
+    }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--em); outline-offset: 3px; border-radius: 6px; }
+    .mono { font-family: var(--mono); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 64px 0; scroll-margin-top: 96px; }
+
+    /* ---------- Barra de aviso ---------- */
+    .top-strip {
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.01em;
+    }
+    .top-strip strong { color: var(--em); font-weight: 600; }
+
+    /* ---------- Navbar em pílula ---------- */
+    .nav-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 80;
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 22px;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 12px 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 78%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="light"] .navbar { box-shadow: 0 14px 36px rgba(14, 19, 27, 0.10); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand img { height: 30px; width: auto; display: block; }
+    .selo-com {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--em);
+      border: 1px solid var(--line2);
+      background: var(--panel2);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: var(--panel2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease, background 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--em); }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--em2), var(--teal));
+      border: none;
+      color: #04110C;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.28);
+    }
+    html[data-theme="light"] .btn-primary { color: #FFFFFF; box-shadow: 0 10px 26px rgba(5, 150, 105, 0.30); }
+    .btn-primary:hover { box-shadow: 0 14px 38px rgba(16, 185, 129, 0.4); border: none; }
+    .btn-sm { padding: 8px 15px; font-size: 0.82rem; }
+    .btn-lg { padding: 14px 26px; font-size: 0.98rem; }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--line2);
+      background: var(--panel2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .theme-btn:hover { border-color: var(--em); transform: translateY(-1px); }
+    .theme-btn .icon-sun { display: none; }
+    html[data-theme="light"] .theme-btn .icon-sun { display: inline; }
+    html[data-theme="light"] .theme-btn .icon-moon { display: none; }
+
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid var(--line2);
+      background: var(--panel2);
+      color: var(--text);
+      cursor: pointer;
+      place-items: center;
+    }
+    .menu-btn svg { display: block; }
+    .mobile-menu {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-menu[hidden] { display: none; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 14px;
+      border-radius: 12px;
+    }
+    .mobile-menu a:hover { background: var(--panel2); }
+    .mobile-menu .btn { margin-top: 8px; }
+
+    /* ---------- Selos e títulos ---------- */
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--em);
+      margin-bottom: 12px;
+    }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.15; margin: 0 0 12px; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 40px; }
+    .sec-head p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+    .grad {
+      background: linear-gradient(100deg, var(--em) 10%, var(--teal) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 68px 0 48px; text-align: center; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border: 1px solid var(--line2);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: 7px 16px;
+      margin-bottom: 26px;
+    }
+    .dot-live {
+      width: 8px; height: 8px; flex: none;
+      border-radius: 50%;
+      background: var(--em);
+      box-shadow: 0 0 10px var(--em);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.4vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+    .hero-sub { max-width: 760px; margin: 0 auto 30px; color: var(--muted); font-size: 1.1rem; }
+    .hero-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+    .hero-media {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line2);
+      background: var(--panel);
+      cursor: zoom-in;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 60px rgba(16, 185, 129, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+    .hero-media:hover { border-color: var(--em); transform: translateY(-2px); box-shadow: 0 34px 100px rgba(0, 0, 0, 0.6), 0 0 80px rgba(16, 185, 129, 0.22); }
+    .hero-media img { display: block; width: 100%; height: auto; }
+    .hero-note { margin: 14px 0 0; color: var(--muted); font-size: 0.82rem; }
+
+    /* ---------- Simulador ---------- */
+    .sim-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .sim-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .sim-chip:hover { border-color: var(--em); background: var(--panel2); transform: translateY(-1px); }
+    #simulador-app { scroll-margin-top: 110px; }
+    .sim-hint { text-align: center; color: var(--muted); font-size: 0.8rem; margin: 16px 0 0; }
+
+    /* ---------- Recursos ---------- */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+    .feature-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .feature-card:hover {
+      border-color: var(--em);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), 0 0 30px rgba(16, 185, 129, 0.08);
+    }
+    .feature-icon {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      border-radius: 14px;
+      background: var(--panel2);
+      border: 1px solid var(--line2);
+      margin-bottom: 14px;
+    }
+    .feature-card h3 { font-size: 1.08rem; font-weight: 700; margin: 0 0 6px; }
+    .feature-card p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+    .art-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 26px; }
+    .art-card {
+      padding: 0;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: zoom-in;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .art-card:hover { border-color: var(--em); transform: translateY(-3px); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4); }
+    .art-card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+    .art-cap { padding: 16px 18px; }
+    .art-cap strong { display: block; font-family: var(--display); font-size: 1.02rem; letter-spacing: -0.01em; }
+    .art-cap small { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+
+    .universe {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line2);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .universe img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .universe::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6, 8, 13, 0.68), rgba(6, 8, 13, 0.82));
+    }
+    .universe-inner { position: relative; z-index: 1; max-width: 780px; padding: 48px 28px; }
+    .universe-inner h3 { color: #F3F5F8; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0 0 12px; }
+    .universe-inner p { color: #C7D2CC; margin: 0; font-size: 1.02rem; }
+
+    /* ---------- Telas ---------- */
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .shot-card {
+      padding: 0;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: zoom-in;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .shot-card:hover { border-color: var(--em); transform: translateY(-3px); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.4); }
+    .shot-card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+    .shot-cap { padding: 13px 15px 15px; }
+    .shot-cap strong { display: block; font-size: 0.95rem; font-weight: 700; }
+    .shot-cap small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+    .shots-note { text-align: center; color: var(--muted); font-size: 0.78rem; margin: 22px 0 0; }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox {
+      position: fixed; inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 5, 9, 0.93);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 64px 76px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox[hidden], .lb-btn[hidden] { display: none; }
+    .lb-stage { margin: 0; max-width: min(94vw, 1220px); text-align: center; }
+    .lb-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      margin: 0 auto;
+      border-radius: 14px;
+      border: 1px solid var(--line2);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 50px rgba(16, 185, 129, 0.12);
+    }
+    .lb-stage figcaption { margin-top: 14px; color: #A9B4C2; font-size: 0.9rem; }
+    .lb-btn {
+      position: fixed;
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1px solid #283242;
+      background: #0E131B;
+      color: #F3F5F8;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .lb-btn:hover { border-color: #34D399; transform: scale(1.06); }
+    .lb-close { top: 18px; right: 20px; }
+    .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-prev:hover { transform: translateY(-50%) scale(1.06); }
+    .lb-next:hover { transform: translateY(-50%) scale(1.06); }
+    .lb-count {
+      position: fixed;
+      top: 26px; left: 24px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #A9B4C2;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Comparativo ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+    .cmp-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+    .cmp-table th, .cmp-table td { padding: 13px 18px; border-bottom: 1px solid var(--line); text-align: center; }
+    .cmp-table th:first-child, .cmp-table td:first-child { text-align: left; }
+    .cmp-table thead th {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--panel2);
+      color: var(--text);
+    }
+    .cmp-table thead th:last-child { color: var(--em); }
+    .cmp-table tbody tr:last-child td { border-bottom: none; }
+    .cmp-table tbody tr:hover td { background: var(--panel2); }
+    .cmp-table td a { color: var(--em); text-decoration: none; font-weight: 600; }
+    .cmp-table td a:hover { text-decoration: underline; }
+    .cmp-table .col-drive { background: rgba(16, 185, 129, 0.05); }
+    .cmp-table .yes { color: var(--em); }
+    .cmp-table .no { color: var(--muted); opacity: 0.7; }
+
+    /* ---------- Preço ---------- */
+    .offer {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid var(--line2);
+      background: linear-gradient(160deg, var(--panel), var(--panel2));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 70px rgba(16, 185, 129, 0.14);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 36px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .offer::before {
+      content: "";
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.16), transparent 65%);
+      pointer-events: none;
+    }
+    .offer h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); }
+    .offer-text { color: var(--muted); margin: 0; }
+    .offer-price { text-align: right; position: relative; }
+    .price-tag { font-family: var(--display); font-size: clamp(2.4rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+    .price-sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .pix-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--em);
+      color: var(--em);
+      background: rgba(16, 185, 129, 0.08);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .offer-price .btn { margin-top: 20px; width: 100%; }
+    .offer-contact { margin: 14px 0 0; color: var(--muted); font-size: 0.82rem; }
+    .offer-contact a { color: var(--em); text-decoration: none; }
+    .offer-contact a:hover { text-decoration: underline; }
+
+    /* ---------- Rodapé ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+    footer p { margin: 0 0 10px; }
+    .foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+    .foot-links a { color: var(--em); text-decoration: none; font-weight: 600; }
+    .foot-links a:hover { text-decoration: underline; }
+
+    /* ---------- Animação de entrada ---------- */
+    /* Só esconde para animar quando o JS está ativo; sem JS o conteúdo aparece normalmente. */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 1020px) {
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .shots { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-actions .btn { display: none; }
+      .menu-btn { display: grid; }
+      .navbar { padding: 8px 10px 8px 16px; }
+      .offer { grid-template-columns: 1fr; padding: 30px 24px; }
+      .offer-price { text-align: left; }
+      .art-grid { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+      .hero { padding: 48px 0 36px; }
+      .lightbox { padding: 60px 16px; }
+      .lb-prev { left: 8px; top: auto; bottom: 14px; transform: none; }
+      .lb-next { right: 8px; top: auto; bottom: 14px; transform: none; }
+      .lb-prev:hover, .lb-next:hover { transform: scale(1.06); }
+    }
+    @media (max-width: 620px) {
+      .features { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: 1fr; }
+      .hero-badge { font-size: 0.62rem; padding: 6px 12px; }
+      .hero-ctas .btn { width: 100%; }
+      .selo-com { display: none; }
+      .top-strip { font-size: 0.7rem; }
+      .wrap { padding: 0 16px; }
+      .nav-shell { padding: 0 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    Página oficial: <strong>tutoria.br5.com.br</strong> · Instalação completa pela equipe · Licença vitalícia por domínio
+  </div>
+
+  <div class="nav-shell">
+    <header class="navbar">
+      <a class="brand" href="#inicio">
+        <img src="assets/brand/logo-mark.png" alt="Nébula Drive" height="30">
+        <span>Nébula Drive</span>
+        <span class="selo-com">Comercial</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#simulador">Simulador</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#telas">Telas</a>
+        <a href="#comparativo">Comparativo</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+        </button>
+        <a class="btn btn-sm" href="https://github.com/samucamg/NebulaDrive" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://tutoria.br5.com.br/produtos/nebula-drive" target="_blank" rel="noopener">Ver planos</a>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu móvel" hidden>
+      <a href="#simulador">Simulador</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#telas">Telas</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="https://github.com/samucamg/NebulaDrive" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-primary" href="https://tutoria.br5.com.br/produtos/nebula-drive" target="_blank" rel="noopener">Ver planos →</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="inicio" class="hero">
+      <div class="wrap">
+        <div class="hero-badge">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>Instalação pela equipe · Espaço ilimitado · Licença offline por domínio</span>
+        </div>
+        <h1>Sua nuvem com espaço <span class="grad">ilimitado</span>, no seu servidor.</h1>
+        <p class="hero-sub">
+          Nuvem pessoal, cinema em casa, livros que leem em voz alta, Office online e disco no computador — tudo em um só lugar, rodando no seu servidor com a sua conta do Telegram.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="https://tutoria.br5.com.br/produtos/nebula-drive" target="_blank" rel="noopener">Ver planos e contratar →</a>
+          <a class="btn btn-lg" href="#simulador">Testar o simulador ↓</a>
+          <a class="btn btn-lg" href="https://github.com/samucamg/NebulaFTP" target="_blank" rel="noopener">Versão grátis (NebulaFTP)</a>
+        </div>
+        <button type="button" class="hero-media" data-lb-group="hero" data-lb-src="assets/brand/hero.webp" data-lb-caption="Nébula Drive — navegador, Smart TV, celular e disco no PC conectados ao seu servidor">
+          <img src="assets/brand/hero.webp" width="1920" height="1086" alt="Nébula Drive funcionando no navegador, Smart TV, celular e disco no computador">
+        </button>
+        <p class="hero-note">Navegador, Smart TV, celular e disco no PC · clique para ampliar</p>
+      </div>
+    </section>
+
+    <!-- 2. SIMULADOR INTERATIVO -->
+    <section id="simulador">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">SIMULADOR INTERATIVO AO VIVO</span>
+          <h2>Experimente o Nébula Drive aqui mesmo</h2>
+          <p>Clique em qualquer módulo abaixo para testar os fluxos principais direto na página, sem precisar instalar nada.</p>
+        </div>
+        <div class="sim-chips reveal" role="group" aria-label="Atalhos dos módulos do simulador">
+          <button type="button" class="sim-chip" data-sim-open="0">☁️ Meu Drive</button>
+          <button type="button" class="sim-chip" data-sim-open="1">💽 Disco no PC</button>
+          <button type="button" class="sim-chip" data-sim-open="2">🔗 Compartilhar</button>
+          <button type="button" class="sim-chip" data-sim-open="3">🎧 Leitor com voz</button>
+          <button type="button" class="sim-chip" data-sim-open="4">✨ Assistente de IA</button>
+          <button type="button" class="sim-chip" data-sim-open="5">🚀 Instalação</button>
+        </div>
+        <div id="simulador-app"></div>
+        <p class="sim-hint">Simulação ilustrativa no navegador — o sistema completo roda no seu próprio servidor.</p>
+      </div>
+    </section>
+
+    <!-- 3. RECURSOS -->
+    <section id="recursos">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">TUDO EM UM SÓ LUGAR</span>
+          <h2>O que o Nébula Drive substitui no seu dia a dia</h2>
+          <p>Seus arquivos ficam em canais privados da sua conta do Telegram e o índice fica no seu servidor — sem aluguel mensal por gigabyte.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">☁️</div>
+            <h3>Espaço ilimitado no Telegram</h3>
+            <p>Arraste arquivos e pastas inteiras para a tela. O sistema envia aos canais privados, retoma se a internet cair e guarda versões e lixeira.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">🎬</div>
+            <h3>Cinema em casa</h3>
+            <p>Catálogo automático com capas, sinopse, temporadas e continuar assistindo — no navegador e na Smart TV pelos apps do Jellyfin e Kodi.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">🎧</div>
+            <h3>Livros que leem para você</h3>
+            <p>Abre EPUB, MOBI, Kindle, PDF e quadrinhos no navegador, com vozes naturais em português destacando cada frase e virando a página sozinha.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">📝</div>
+            <h3>Office online</h3>
+            <p>Crie e edite documentos do Word, planilhas do Excel e apresentações do PowerPoint direto no navegador, salvando sozinho enquanto você digita.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">🔗</div>
+            <h3>Compartilhe como no Google Drive</h3>
+            <p>Libere pastas para pessoas ou grupos com 4 níveis de permissão, acesso com prazo e links públicos com senha e data de validade.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">📥</div>
+            <h3>Importe do Google Drive</h3>
+            <p>Conecte suas contas do Google Drive, cole o link da pasta e o servidor copia sozinho em segundo plano — inclusive pastas rclone crypt.</p>
+          </article>
+        </div>
+
+        <div class="art-grid">
+          <button type="button" class="art-card reveal" data-lb-group="artes" data-lb-src="assets/brand/midia.webp" data-lb-caption="Filmes, séries, livros, músicas e fotos conectados ao Nébula Drive">
+            <img src="assets/brand/midia.webp" loading="lazy" alt="Filmes, séries, livros, músicas e fotos conectados ao Nébula Drive">
+            <div class="art-cap">
+              <strong>Filmes, séries, livros, músicas e fotos</strong>
+              <small>Mini novelas, vídeo aulas com progresso e player por Artista → Álbum → Faixa. Clique para ampliar.</small>
+            </div>
+          </button>
+          <button type="button" class="art-card reveal" data-lb-group="artes" data-lb-src="assets/brand/drive-office.webp" data-lb-caption="Office online, compartilhamento por link e disco no computador via WebDAV e rclone">
+            <img src="assets/brand/drive-office.webp" loading="lazy" alt="Office online e compartilhamento por link no Nébula Drive">
+            <div class="art-cap">
+              <strong>Office e compartilhamento</strong>
+              <small>Word, Excel, PowerPoint no navegador, links protegidos por senha e unidade de rede no Windows, Mac e Linux. Clique para ampliar.</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="universe reveal">
+          <img src="assets/brand/universo.webp" loading="lazy" alt="">
+          <div class="universe-inner">
+            <span class="eyebrow">SEM LIMITE DE ARMAZENAMENTO</span>
+            <h3>Quanto cabe? Tudo.</h3>
+            <p>O Telegram não cobra por espaço — o limite é só a velocidade de envio, e o Nébula usa vários robôs em paralelo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TELAS REAIS -->
+    <section id="telas">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">POR DENTRO DO SISTEMA</span>
+          <h2>Telas reais do Nébula Drive</h2>
+          <p>Clique em qualquer imagem para ampliar e navegar entre as telas com o teclado ou as setas.</p>
+        </div>
+
+        <div class="shots">
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/meu-drive.webp" data-lb-caption="Meu Drive — arquivos, pastas, envios com retomada, favoritos, recentes e lixeira">
+            <img src="assets/screenshots/meu-drive.webp" width="1440" height="900" loading="lazy" alt="Tela real do Meu Drive no Nébula Drive">
+            <div class="shot-cap">
+              <strong>Meu Drive</strong>
+              <small>Lista ou grade, envio de pastas inteiras, favoritos, versões e lixeira.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/filmes.webp" data-lb-caption="Bibliotecas de filmes — pôster, sinopse em português, gêneros, ano e nota automáticos">
+            <img src="assets/screenshots/filmes.webp" width="1440" height="900" loading="lazy" alt="Tela real da biblioteca de filmes com capas">
+            <div class="shot-cap">
+              <strong>Bibliotecas de filmes</strong>
+              <small>Catálogo automático com capas, sinopse em português e continuar assistindo.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/serie.webp" data-lb-caption="Séries por temporada — capítulos organizados com resumo e marcação do que você já viu">
+            <img src="assets/screenshots/serie.webp" width="1440" height="900" loading="lazy" alt="Tela real de série organizada por temporada e episódio">
+            <div class="shot-cap">
+              <strong>Séries por temporada</strong>
+              <small>Episódios com resumo, progresso salvo e sugestão do próximo capítulo.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/livros.webp" data-lb-caption="Biblioteca de livros — EPUB, MOBI, Kindle, PDF, FB2, TXT e quadrinhos CBZ/CBR">
+            <img src="assets/screenshots/livros.webp" width="1440" height="900" loading="lazy" alt="Tela real da biblioteca de livros e quadrinhos">
+            <div class="shot-cap">
+              <strong>Biblioteca de livros</strong>
+              <small>Livros digitais e quadrinhos organizados no navegador, sem instalar nada.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/leitor.webp" data-lb-caption="Leitor com voz — audiolivro em um clique, velocidade 0,75× a 2×, grifos e temas claro/escuro/sépia">
+            <img src="assets/screenshots/leitor.webp" width="1440" height="900" loading="lazy" alt="Tela real do leitor de livros com narração em voz alta">
+            <div class="shot-cap">
+              <strong>Leitor com voz</strong>
+              <small>Vozes naturais em português destacando cada frase e virando a página sozinha.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/office.webp" data-lb-caption="Office online — crie e edite Word, Excel e PowerPoint no navegador com salvamento automático">
+            <img src="assets/screenshots/office.webp" width="1440" height="900" loading="lazy" alt="Tela real do editor Office online no navegador">
+            <div class="shot-cap">
+              <strong>Office online</strong>
+              <small>Edite Word, Excel e PowerPoint direto no navegador, salvando sozinho.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/compartilhar.webp" data-lb-caption="Compartilhar — pessoas ou grupos, 4 níveis de permissão, acesso com prazo e links com senha">
+            <img src="assets/screenshots/compartilhar.webp" width="1440" height="900" loading="lazy" alt="Tela real de compartilhamento com permissões e links públicos">
+            <div class="shot-cap">
+              <strong>Compartilhar</strong>
+              <small>Permissões por pessoa ou grupo, prazo de acesso e links com senha e validade.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/importacoes.webp" data-lb-caption="Importar do Google Drive — cópia em segundo plano pelo servidor, inclusive pastas rclone crypt">
+            <img src="assets/screenshots/importacoes.webp" width="1440" height="900" loading="lazy" alt="Tela real de importação de pastas do Google Drive">
+            <div class="shot-cap">
+              <strong>Importar do Google Drive</strong>
+              <small>O servidor copia sozinho sem usar sua internet, inclusive pastas rclone crypt.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/assistente-ia.webp" data-lb-caption="Assistente de IA — encontre arquivos conversando, resuma documentos e organize pastas com confirmação">
+            <img src="assets/screenshots/assistente-ia.webp" width="1440" height="900" loading="lazy" alt="Tela real do Assistente de IA do Nébula Drive">
+            <div class="shot-cap">
+              <strong>Assistente de IA</strong>
+              <small>Busque arquivos conversando, resuma textos e organize pastas só com seu aval.</small>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card reveal" data-lb-group="telas" data-lb-src="assets/screenshots/admin.webp" data-lb-caption="Administração — usuários, papéis, cotas, telas simultâneas, auditoria e cópia de segurança dos canais">
+            <img src="assets/screenshots/admin.webp" width="1440" height="900" loading="lazy" alt="Tela real do painel de administração do Nébula Drive">
+            <div class="shot-cap">
+              <strong>Administração</strong>
+              <small>Usuários online, cotas, grupos, auditoria completa e cópia de segurança.</small>
+            </div>
+          </button>
+        </div>
+
+        <p class="shots-note">Telas reais; títulos e capas protegidos por direitos autorais foram desfocados.</p>
+      </div>
+    </section>
+
+    <!-- 5. COMPARATIVO -->
+    <section id="comparativo">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">GRÁTIS × COMERCIAL</span>
+          <h2>NebulaFTP (grátis) × Nébula Drive</h2>
+          <p>Se você quer só guardar arquivos via SFTP e experimentar a ideia, o NebulaFTP é grátis e aberto. O Nébula Drive é a edição completa.</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">Recurso</th>
+                <th scope="col">🆓 <a href="https://github.com/samucamg/NebulaFTP" target="_blank" rel="noopener">NebulaFTP</a> (grátis, MIT)</th>
+                <th scope="col" class="col-drive">💎 Nébula Drive (comercial)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Espaço ilimitado no Telegram</td>
+                <td><span class="yes">✅</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Acesso como disco no computador</td>
+                <td>✅ SFTP</td>
+                <td class="col-drive"><strong>✅ WebDAV + rclone</strong></td>
+              </tr>
+              <tr>
+                <td>Vários usuários</td>
+                <td>✅</td>
+                <td class="col-drive"><strong>✅ + grupos, cotas e prazo</strong></td>
+              </tr>
+              <tr>
+                <td>Vídeo e música no navegador</td>
+                <td>✅ básico</td>
+                <td class="col-drive"><strong>✅ estilo streaming</strong></td>
+              </tr>
+              <tr>
+                <td>Velocidade de envio</td>
+                <td>1 robô</td>
+                <td class="col-drive"><strong>⚡ vários robôs</strong></td>
+              </tr>
+              <tr>
+                <td>Compartilhamento estilo Google Drive</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Bibliotecas com capas e temporadas</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Leitor de livros com voz</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Office online</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Importar do Google Drive</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Histórico de versões e lixeira</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Assistente de IA</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Smart TV (Jellyfin, Kodi)</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Cópia de segurança automática</td>
+                <td><span class="no">❌</span></td>
+                <td class="col-drive"><span class="yes">✅</span></td>
+              </tr>
+              <tr>
+                <td>Código-fonte</td>
+                <td>MIT</td>
+                <td class="col-drive"><strong>comercial</strong></td>
+              </tr>
+              <tr>
+                <td>Suporte</td>
+                <td>Comunidade</td>
+                <td class="col-drive"><strong>Prioritário</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PREÇO E CONTRATAÇÃO -->
+    <section id="planos">
+      <div class="wrap">
+        <div class="offer reveal">
+          <div>
+            <span class="eyebrow">INSTALAÇÃO COMPLETA + LICENÇA VITALÍCIA + 30 DIAS DE SUPORTE</span>
+            <h2>Pronto para rodar no seu domínio, instalado pela nossa equipe</h2>
+            <p class="offer-text">
+              Você não precisa configurar servidor nem linha de comando. Nossa equipe deixa o Nébula Drive rodando no seu servidor com HTTPS automático, licença definitiva validada offline no seu domínio e 30 dias de suporte prioritário.
+            </p>
+          </div>
+          <div class="offer-price">
+            <div class="price-tag">R$ 497,00</div>
+            <div class="price-sub">ou até 5x de R$ 99,40 sem juros</div>
+            <div class="pix-pill">Pix (-10%): R$ 447,30</div>
+            <a class="btn btn-primary btn-lg" href="https://tutoria.br5.com.br/produtos/nebula-drive" target="_blank" rel="noopener">Contratar no portal oficial →</a>
+            <p class="offer-contact">Contato comercial: <a href="mailto:samuel@inglescurso.com.br">samuel@inglescurso.com.br</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Nébula Drive — produto comercial com instalação pela equipe · Telegram é marca de seus respectivos donos; o Nébula Drive não é afiliado ao Telegram</p>
+      <p>Feito com 💚 por <a href="https://github.com/samucamg" target="_blank" rel="noopener">Samuel de Sousa Santos</a></p>
+      <div class="foot-links">
+        <a href="https://github.com/samucamg/NebulaDrive" target="_blank" rel="noopener">GitHub NebulaDrive</a>
+        <a href="https://github.com/samucamg/NebulaFTP" target="_blank" rel="noopener">NebulaFTP (grátis)</a>
+        <a href="https://tutoria.br5.com.br/produtos/nebula-drive" target="_blank" rel="noopener">Planos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX ÚNICO -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada de imagem" hidden>
+    <div class="lb-count" id="lb-count" aria-live="polite"></div>
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Fechar visualização">×</button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Imagem anterior">‹</button>
+    <figure class="lb-stage">
+      <img id="lb-img" src="assets/brand/hero.webp" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Próxima imagem">›</button>
+  </div>
+
+  <script>
+    (function () {
+      var docEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function syncThemeMeta() {
+        var isLight = docEl.getAttribute('data-theme') === 'light';
+        if (themeMeta) themeMeta.setAttribute('content', isLight ? '#F6F8F7' : '#06080D');
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', String(isLight));
+          themeBtn.setAttribute('title', isLight ? 'Mudar para tema escuro' : 'Mudar para tema claro');
+        }
+      }
+      syncThemeMeta();
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var nextLight = docEl.getAttribute('data-theme') !== 'light';
+          if (nextLight) {
+            docEl.setAttribute('data-theme', 'light');
+            try { localStorage.setItem('nebula_theme', 'light'); } catch (e) {}
+          } else {
+            docEl.removeAttribute('data-theme');
+            try { localStorage.setItem('nebula_theme', 'dark'); } catch (e) {}
+          }
+          syncThemeMeta();
+        });
+      }
+
+      /* Menu móvel acessível */
+      var menuBtn = document.getElementById('menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      function setMenuOpen(open) {
+        if (!menuBtn || !mobileMenu) return;
+        mobileMenu.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      }
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          setMenuOpen(mobileMenu.hidden);
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setMenuOpen(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !mobileMenu.hidden) {
+            setMenuOpen(false);
+            menuBtn.focus();
+          }
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 860 && !mobileMenu.hidden) setMenuOpen(false);
+        });
+      }
+
+      /* Chips do simulador */
+      var simApp = document.getElementById('simulador-app');
+      document.querySelectorAll('[data-sim-open]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var idx = parseInt(chip.getAttribute('data-sim-open'), 10);
+          if (window.NebulaSim && typeof window.NebulaSim.open === 'function') {
+            window.NebulaSim.open(idx);
+          }
+          if (simApp) {
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            simApp.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      /* Lightbox único com grupos, setas, Esc e focus trap */
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCaption = document.getElementById('lb-caption');
+      var lbCount = document.getElementById('lb-count');
+      var lbClose = document.getElementById('lb-close');
+      var lbPrev = document.getElementById('lb-prev');
+      var lbNext = document.getElementById('lb-next');
+      var lbItems = [];
+      var lbIndex = 0;
+      var lbTrigger = null;
+
+      function renderLb() {
+        var item = lbItems[lbIndex];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.caption || '';
+        lbCaption.textContent = item.caption || '';
+        var many = lbItems.length > 1;
+        lbCount.textContent = many ? (lbIndex + 1) + ' / ' + lbItems.length : '1 / 1';
+        lbPrev.hidden = !many;
+        lbNext.hidden = !many;
+      }
+
+      function openLb(group, startIndex, trigger) {
+        var nodes = document.querySelectorAll('[data-lb-group="' + group + '"]');
+        lbItems = [];
+        nodes.forEach(function (el) {
+          lbItems.push({
+            src: el.getAttribute('data-lb-src') || '',
+            caption: el.getAttribute('data-lb-caption') || ''
+          });
+        });
+        if (!lbItems.length) return;
+        lbIndex = Math.max(0, Math.min(startIndex, lbItems.length - 1));
+        lbTrigger = trigger || null;
+        renderLb();
+        lb.hidden = false;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+
+      function closeLb() {
+        if (lb.hidden) return;
+        lb.classList.remove('open');
+        lb.hidden = true;
+        document.body.style.overflow = '';
+        if (lbTrigger && typeof lbTrigger.focus === 'function') lbTrigger.focus();
+        lbTrigger = null;
+      }
+
+      function stepLb(delta) {
+        if (lbItems.length < 2) return;
+        lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+        renderLb();
+      }
+
+      var groupsMap = {};
+      document.querySelectorAll('[data-lb-group]').forEach(function (el) {
+        var g = el.getAttribute('data-lb-group');
+        if (!groupsMap[g]) groupsMap[g] = [];
+        var idx = groupsMap[g].length;
+        groupsMap[g].push(el);
+        el.addEventListener('click', function () { openLb(g, idx, el); });
+      });
+
+      lbClose.addEventListener('click', closeLb);
+      lbPrev.addEventListener('click', function () { stepLb(-1); });
+      lbNext.addEventListener('click', function () { stepLb(1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeLb(); return; }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); return; }
+        if (e.key === 'Tab') {
+          var focusables = [lbClose, lbPrev, lbNext].filter(function (b) { return !b.hidden; });
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      /* Animação de entrada ao rolar */
+      var reveals = document.querySelectorAll('.reveal');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+  <script src="assets/site/simulador.js" defer></script>
+</body>
+</html>

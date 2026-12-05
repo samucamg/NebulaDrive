@@ -1,0 +1,385 @@
+/* ============================================================
+   Nébula Drive — simulador interativo (todas as classes: sim-)
+   ============================================================ */
+
+#simulador-app {
+  --sim-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(52, 211, 153, .06), 0 0 60px rgba(16, 185, 129, .07);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  font-family: var(--font, Inter, system-ui, sans-serif);
+  color: var(--text, #F3F5F8);
+}
+
+#simulador-app *,
+#simulador-app *::before,
+#simulador-app *::after { box-sizing: border-box; }
+
+#simulador-app button,
+#simulador-app input,
+#simulador-app select { font: inherit; color: inherit; }
+
+#simulador-app button { cursor: pointer; }
+#simulador-app button:disabled { opacity: .5; cursor: not-allowed; }
+
+#simulador-app :focus-visible,
+#simulador-app .sim-panel:focus-visible {
+  outline: 2px solid var(--em, #34D399);
+  outline-offset: 2px;
+}
+
+#simulador-app .sim-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Janela ---------- */
+.sim-window {
+  background: var(--panel, #0E131B);
+  border: 1px solid var(--line, #1C2430);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--sim-shadow);
+  position: relative;
+}
+.sim-window::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--em, #34D399), var(--teal, #2DD4BF), transparent);
+  opacity: .55; pointer-events: none; z-index: 3;
+}
+
+.sim-titlebar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  background: var(--panel2, #131923);
+  border-bottom: 1px solid var(--line, #1C2430);
+  min-height: 46px;
+}
+.sim-dots { display: flex; gap: 7px; flex: 0 0 auto; }
+.sim-dot { width: 11px; height: 11px; border-radius: 50%; display: block; }
+.sim-dot.sim-d1 { background: #FF5F57; }
+.sim-dot.sim-d2 { background: #FEBC2E; }
+.sim-dot.sim-d3 { background: #28C840; }
+.sim-title {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 12px; letter-spacing: .01em;
+  color: var(--muted, #A9B4C2);
+  flex: 1 1 auto; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sim-badge {
+  flex: 0 0 auto;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--em, #34D399);
+  border: 1px solid var(--line2, #283242);
+  background: var(--panel, #0E131B);
+  padding: 4px 9px; border-radius: 999px;
+}
+
+/* ---------- Abas ---------- */
+.sim-tabs {
+  display: flex; gap: 2px;
+  padding: 8px 10px 0;
+  background: var(--panel2, #131923);
+  border-bottom: 1px solid var(--line, #1C2430);
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.sim-tab {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  padding: 11px 14px 13px;
+  color: var(--muted, #A9B4C2);
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  transition: color .18s, background .18s, border-color .18s;
+}
+.sim-tab:hover { color: var(--text, #F3F5F8); background: var(--panel, #0E131B); }
+.sim-tab[aria-selected="true"] {
+  color: var(--em, #34D399);
+  border-bottom-color: var(--em, #34D399);
+  background: var(--panel, #0E131B);
+}
+.sim-tab .sim-tab-ico { font-size: 15px; line-height: 1; }
+
+.sim-panels { background: var(--panel, #0E131B); }
+.sim-panel { padding: 22px; min-height: 440px; animation: sim-fade .25s ease both; }
+.sim-panel[hidden] { display: none; }
+@keyframes sim-fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.sim-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.sim-h2 { margin: 0 0 5px; font-family: var(--display, 'Bricolage Grotesque', sans-serif); font-size: 21px; letter-spacing: -.02em; }
+.sim-sub { margin: 0; color: var(--muted, #A9B4C2); font-size: 13px; line-height: 1.55; }
+
+/* ---------- Componentes genéricos ---------- */
+.sim-card {
+  background: var(--panel2, #131923);
+  border: 1px solid var(--line, #1C2430);
+  border-radius: 12px;
+  padding: 16px;
+}
+.sim-grid2 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 16px; align-items: start; }
+.sim-grid-terminal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: stretch; }
+.sim-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.sim-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line2, #283242);
+  background: var(--panel2, #131923);
+  color: var(--text, #F3F5F8);
+  border-radius: 9px; padding: 9px 14px;
+  font-size: 13px; font-weight: 600;
+  transition: border-color .18s, transform .18s, background .18s;
+}
+.sim-btn:hover:not(:disabled) { border-color: var(--em, #34D399); transform: translateY(-1px); }
+.sim-btn.sim-primary {
+  background: var(--em, #34D399); color: #02261A;
+  border-color: var(--em, #34D399);
+  box-shadow: 0 6px 20px rgba(52, 211, 153, .18);
+}
+.sim-btn.sim-primary:hover:not(:disabled) { background: var(--teal, #2DD4BF); }
+.sim-btn.sim-ghost { background: transparent; }
+.sim-btn.sim-sm { padding: 6px 10px; font-size: 12px; }
+.sim-btn.sim-block { width: 100%; }
+.sim-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.sim-label { display: block; font-size: 12px; font-weight: 700; margin: 0 0 7px; color: var(--muted, #A9B4C2); }
+.sim-input, .sim-select {
+  width: 100%; background: var(--panel, #0E131B);
+  border: 1px solid var(--line2, #283242); border-radius: 9px;
+  padding: 10px 12px; font-size: 13px; outline: none;
+}
+.sim-input::placeholder { color: var(--muted, #A9B4C2); opacity: .7; }
+.sim-input:focus, .sim-select:focus { border-color: var(--em, #34D399); }
+.sim-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted, #A9B4C2) 50%), linear-gradient(135deg, var(--muted, #A9B4C2) 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+.sim-select option { background: var(--panel2, #131923); color: var(--text, #F3F5F8); }
+.sim-field { margin-bottom: 14px; }
+
+.sim-check { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.45; cursor: pointer; color: var(--muted, #A9B4C2); }
+.sim-check input { accent-color: var(--em2, #10B981); width: 15px; height: 15px; margin: 2px 0 0; flex: 0 0 auto; }
+
+.sim-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line2, #283242); background: var(--panel, #0E131B);
+  border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+  color: var(--muted, #A9B4C2); transition: border-color .15s, color .15s;
+}
+.sim-chip:hover { border-color: var(--em, #34D399); color: var(--text, #F3F5F8); }
+.sim-chip.sim-on { border-color: var(--em, #34D399); color: var(--em, #34D399); background: rgba(52, 211, 153, .08); }
+.sim-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 10.5px;
+  color: var(--em, #34D399); border: 1px solid var(--line2, #283242);
+  background: var(--panel, #0E131B); border-radius: 6px; padding: 3px 7px;
+}
+.sim-note { font-size: 12px; color: var(--muted, #A9B4C2); line-height: 1.55; margin: 8px 0 0; }
+.sim-ok { color: var(--em, #34D399); }
+.sim-divider { height: 1px; background: var(--line, #1C2430); margin: 14px 0; border: 0; }
+.sim-eyebrow { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #A9B4C2); margin: 0 0 10px; }
+
+/* ---------- Terminal ---------- */
+.sim-term {
+  background: var(--bg, #06080D);
+  border: 1px solid var(--line, #1C2430);
+  border-radius: 10px; padding: 14px;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 12px; line-height: 1.75;
+  min-height: 190px; max-height: 320px; overflow-y: auto;
+  white-space: pre-wrap; word-break: break-word;
+  scrollbar-width: thin;
+}
+.sim-term-line { display: block; }
+.sim-term-line.sim-t-dim { color: var(--muted, #A9B4C2); }
+.sim-term-line.sim-t-ok { color: var(--em, #34D399); }
+.sim-term-line.sim-t-teal { color: var(--teal, #2DD4BF); }
+.sim-term-line.sim-t-cmd { color: var(--text, #F3F5F8); }
+.sim-caret { display: inline-block; width: 7px; height: 13px; background: var(--em, #34D399); vertical-align: -2px; animation: sim-blink 1s steps(2) infinite; }
+@keyframes sim-blink { 50% { opacity: 0; } }
+
+/* ---------- Barra de progresso ---------- */
+.sim-progress-wrap { margin-top: 10px; }
+.sim-progress-track { height: 7px; background: var(--line, #1C2430); border-radius: 99px; overflow: hidden; }
+.sim-progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--em2, #10B981), var(--teal, #2DD4BF)); transition: width .35s ease; }
+.sim-progress-txt { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted, #A9B4C2); margin-top: 6px; }
+.sim-progress-txt span:last-child { font-family: var(--mono, 'JetBrains Mono', monospace); color: var(--em, #34D399); }
+
+/* ---------- Aba 1: Meu Drive ---------- */
+.sim-drivebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.sim-crumb { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; min-width: 0; flex-wrap: wrap; }
+.sim-crumb .sim-crumb-root { color: var(--em, #34D399); }
+.sim-crumb .sim-crumb-sep { color: var(--muted, #A9B4C2); }
+.sim-usage { margin-left: auto; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 11px; color: var(--muted, #A9B4C2); border: 1px solid var(--line2, #283242); background: var(--panel2, #131923); padding: 5px 10px; border-radius: 999px; }
+.sim-usage strong { color: var(--em, #34D399); font-weight: 700; }
+
+.sim-list { display: flex; flex-direction: column; gap: 6px; }
+.sim-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  background: var(--panel2, #131923); border: 1px solid var(--line, #1C2430);
+  border-radius: 9px; padding: 10px 12px; color: var(--text, #F3F5F8);
+  transition: border-color .15s, transform .15s;
+}
+.sim-row:hover { border-color: var(--em, #34D399); transform: translateX(2px); }
+.sim-row.sim-row-static { cursor: default; background: transparent; }
+.sim-row.sim-row-static:hover { transform: none; }
+.sim-ico { font-size: 19px; line-height: 1; width: 26px; text-align: center; flex: 0 0 auto; }
+.sim-row-main { min-width: 0; flex: 1 1 auto; }
+.sim-row-name { display: block; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-row-meta { display: block; font-size: 11px; color: var(--muted, #A9B4C2); margin-top: 3px; }
+.sim-row-arrow { color: var(--em, #34D399); font-size: 15px; flex: 0 0 auto; }
+.sim-empty { text-align: center; padding: 22px 10px; color: var(--muted, #A9B4C2); font-size: 12.5px; }
+
+.sim-drop {
+  border: 1.5px dashed var(--line2, #283242);
+  border-radius: 12px; padding: 18px 14px; text-align: center;
+  background: var(--panel, #0E131B);
+  transition: border-color .18s, background .18s;
+}
+.sim-drop.sim-over { border-color: var(--em, #34D399); background: rgba(52, 211, 153, .07); }
+.sim-drop-ico { font-size: 25px; display: block; margin-bottom: 5px; }
+.sim-drop-txt { display: block; font-size: 13px; font-weight: 600; }
+.sim-drop-hint { display: block; font-size: 11px; color: var(--muted, #A9B4C2); margin: 5px 0 12px; line-height: 1.45; }
+.sim-fileinput { display: none; }
+
+.sim-upload { border: 1px solid var(--line, #1C2430); border-radius: 10px; padding: 11px 13px; background: var(--panel2, #131923); margin-bottom: 8px; }
+.sim-upload-top { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; }
+.sim-upload-top .sim-upload-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-upload-top .sim-upload-size { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 10.5px; color: var(--muted, #A9B4C2); flex: 0 0 auto; }
+.sim-upload-step { font-size: 11.5px; color: var(--muted, #A9B4C2); margin-top: 5px; }
+
+.sim-modal-back {
+  position: absolute; inset: 0; z-index: 8;
+  background: rgba(3, 6, 10, .78);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+  border-radius: 16px;
+}
+.sim-modal {
+  width: min(100%, 400px); background: var(--panel2, #131923);
+  border: 1px solid var(--line2, #283242); border-radius: 13px;
+  padding: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+}
+.sim-modal h3 { margin: 0 0 8px; font-family: var(--display, 'Bricolage Grotesque', sans-serif); font-size: 17px; }
+.sim-modal p { margin: 0 0 16px; font-size: 12.5px; color: var(--muted, #A9B4C2); line-height: 1.55; }
+.sim-modal-name { color: var(--text, #F3F5F8); font-family: var(--mono, 'JetBrains Mono', monospace); word-break: break-all; }
+.sim-modal-actions { display: grid; gap: 8px; margin-bottom: 14px; }
+
+/* ---------- Aba 2: Disco no PC ---------- */
+.sim-osswitch { display: inline-flex; border: 1px solid var(--line2, #283242); border-radius: 9px; overflow: hidden; }
+.sim-osswitch .sim-chip { border: 0; border-radius: 0; padding: 7px 13px; }
+.sim-osswitch .sim-chip + .sim-chip { border-left: 1px solid var(--line2, #283242); }
+
+.sim-explorer { background: var(--panel2, #131923); border: 1px solid var(--line, #1C2430); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-height: 190px; }
+.sim-exp-bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--line, #1C2430); font-size: 12px; font-weight: 700; background: var(--panel, #0E131B); }
+.sim-exp-bar .sim-exp-disk { font-size: 16px; }
+.sim-exp-bar .sim-exp-path { color: var(--muted, #A9B4C2); font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 10.5px; font-weight: 400; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-exp-body { padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; flex: 1 1 auto; }
+.sim-exp-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 88px; padding: 9px 4px; border: 1px solid transparent; border-radius: 8px; background: transparent; font-size: 11px; text-align: center; line-height: 1.3; word-break: break-word; }
+.sim-exp-item:hover { border-color: var(--line2, #283242); background: var(--panel, #0E131B); }
+.sim-exp-item span:first-child { font-size: 26px; }
+.sim-exp-hint { color: var(--muted, #A9B4C2); font-size: 12px; padding: 24px 12px; text-align: center; width: 100%; }
+.sim-exp-file { color: var(--muted, #A9B4C2); font-size: 10px; font-family: var(--mono, 'JetBrains Mono', monospace); }
+
+/* ---------- Aba 3: Compartilhar ---------- */
+.sim-suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; margin-bottom: 12px; }
+.sim-level { display: block; font-size: 11px; color: var(--muted, #A9B4C2); margin-top: 6px; line-height: 1.5; }
+.sim-access { display: flex; flex-direction: column; gap: 8px; }
+.sim-access-row { display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: var(--panel, #0E131B); border: 1px solid var(--line, #1C2430); border-radius: 9px; }
+.sim-avatar { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #02261A; background: var(--em, #34D399); }
+.sim-access-info { flex: 1 1 auto; min-width: 0; }
+.sim-access-name { display: block; font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-access-detail { display: block; font-size: 11px; color: var(--muted, #A9B4C2); margin-top: 2px; }
+.sim-link {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px; padding: 10px 12px; border: 1px solid var(--em2, #10B981);
+  border-radius: 9px; background: rgba(52, 211, 153, .07);
+}
+.sim-link code { flex: 1 1 auto; min-width: 0; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 11.5px; color: var(--em, #34D399); word-break: break-all; }
+.sim-toast { font-size: 11.5px; color: var(--em, #34D399); margin-top: 8px; min-height: 16px; }
+
+/* ---------- Aba 4: Leitor ---------- */
+.sim-reader-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.sim-reader-toolbar .sim-label { margin: 0 0 0 4px; font-size: 11px; }
+.sim-speeds { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line2, #283242); border-radius: 9px; background: var(--panel2, #131923); }
+.sim-speed { border: 0; background: transparent; border-radius: 6px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; color: var(--muted, #A9B4C2); }
+.sim-speed.sim-on { background: var(--em, #34D399); color: #02261A; }
+.sim-themes { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line2, #283242); border-radius: 9px; background: var(--panel2, #131923); }
+.sim-theme { border: 0; background: transparent; border-radius: 6px; padding: 5px 10px; font-size: 11.5px; color: var(--muted, #A9B4C2); }
+.sim-theme.sim-on { background: var(--line2, #283242); color: var(--text, #F3F5F8); }
+.sim-reader-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; align-items: start; }
+.sim-book {
+  border: 1px solid var(--line, #1C2430); border-radius: 12px;
+  padding: 26px 28px; min-height: 300px; overflow: hidden;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.sim-book.sim-tema-claro { background: #F7F4EC; color: #22262C; border-color: var(--line2, #283242); }
+.sim-book.sim-tema-sepia { background: #EADFC6; color: #3B3022; border-color: #C9B48B; }
+.sim-book.sim-tema-escuro { background: var(--bg, #06080D); color: var(--text, #F3F5F8); border-color: var(--line2, #283242); }
+.sim-book.sim-flip { animation: sim-flip .5s ease; }
+@keyframes sim-flip { from { opacity: .25; transform: perspective(700px) rotateY(-9deg) translateX(14px); } to { opacity: 1; transform: none; } }
+.sim-book-top { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-bottom: 18px; }
+.sim-book h3 { font-family: var(--display, 'Bricolage Grotesque', sans-serif); font-size: 20px; margin: 0 0 16px; }
+.sim-book p { font-size: 14px; line-height: 1.85; margin: 0 0 12px; }
+.sim-frase { border-radius: 4px; padding: 0 2px; transition: background .2s, box-shadow .2s; }
+.sim-frase.sim-lendo { background: rgba(52, 211, 153, .28); box-shadow: 0 0 0 2px rgba(52, 211, 153, .35); }
+.sim-book.sim-tema-sepia .sim-frase.sim-lendo { background: rgba(190, 130, 40, .28); box-shadow: 0 0 0 2px rgba(190, 130, 40, .35); }
+.sim-reader-side { display: flex; flex-direction: column; gap: 12px; }
+.sim-reader-status { font-size: 12px; color: var(--muted, #A9B4C2); line-height: 1.6; }
+.sim-reader-status strong { color: var(--em, #34D399); }
+
+/* ---------- Aba 5: Assistente ---------- */
+.sim-chat { display: flex; flex-direction: column; gap: 10px; height: 298px; overflow-y: auto; padding: 4px 6px 4px 2px; scrollbar-width: thin; }
+.sim-msg { max-width: 86%; padding: 10px 13px; border-radius: 12px; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.sim-msg.sim-bot { align-self: flex-start; background: var(--panel2, #131923); border: 1px solid var(--line, #1C2430); border-bottom-left-radius: 3px; }
+.sim-msg.sim-user { align-self: flex-end; background: var(--em, #34D399); color: #02261A; border-bottom-right-radius: 3px; font-weight: 600; }
+.sim-filecards { display: flex; flex-direction: column; gap: 7px; align-self: flex-start; width: min(100%, 380px); }
+.sim-filecard { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--line2, #283242); border-radius: 9px; background: var(--panel, #0E131B); }
+.sim-filecard .sim-ico { font-size: 17px; }
+.sim-filecard-name { display: block; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-filecard-meta { display: block; font-size: 10.5px; color: var(--muted, #A9B4C2); margin-top: 2px; }
+.sim-plan { align-self: flex-start; width: min(100%, 380px); border: 1px solid var(--line2, #283242); border-radius: 10px; padding: 13px; background: var(--panel2, #131923); }
+.sim-plan h4 { margin: 0 0 9px; font-size: 13px; }
+.sim-plan ul { margin: 0 0 12px; padding-left: 18px; font-size: 12px; line-height: 1.8; color: var(--muted, #A9B4C2); }
+.sim-plan-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.sim-suggestions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
+.sim-chatform { display: flex; gap: 8px; }
+.sim-chatform .sim-input { flex: 1 1 auto; }
+
+/* ---------- Aba 6: Instalação ---------- */
+.sim-steps { display: flex; flex-direction: column; gap: 7px; }
+.sim-step {
+  display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
+  background: var(--panel, #0E131B); border: 1px solid var(--line, #1C2430);
+  border-radius: 9px; padding: 11px 12px; transition: border-color .15s, background .15s;
+}
+.sim-step:hover { border-color: var(--line2, #283242); }
+.sim-step.sim-step-on { border-color: var(--em, #34D399); background: rgba(52, 211, 153, .06); }
+.sim-step-num { width: 23px; height: 23px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 700; border: 1px solid var(--line2, #283242); color: var(--muted, #A9B4C2); }
+.sim-step.sim-step-on .sim-step-num { background: var(--em, #34D399); color: #02261A; border-color: var(--em, #34D399); }
+.sim-step.sim-step-done .sim-step-num { color: var(--em, #34D399); border-color: var(--em, #34D399); }
+.sim-step-title { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+.sim-step-desc { display: block; font-size: 10.5px; color: var(--muted, #A9B4C2); margin-top: 3px; line-height: 1.4; }
+.sim-term-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.sim-install-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, #1C2430); font-size: 11.5px; color: var(--muted, #A9B4C2); line-height: 1.55; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .sim-reader-layout { grid-template-columns: 1fr; }
+  .sim-reader-side { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .sim-panel { padding: 15px; min-height: 0; }
+  .sim-grid2, .sim-grid-terminal { grid-template-columns: 1fr; }
+  .sim-tabs { padding: 6px 6px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #simulador-app *,
+  #simulador-app *::before,
+  #simulador-app *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
