@@ -12,7 +12,9 @@
 
 [🇧🇷 Português](README.md) · 🇺🇸 **English**
 
-[**🕹️ Interactive demo**](https://samucamg.github.io/NebulaDrive/) · [**🛒 View plans**](https://tutoria.br5.com.br/produtos/nebula-drive) · [**🆓 Try NebulaFTP for free**](https://github.com/samucamg/NebulaFTP) · [**🎬 Video**](https://youtu.be/2jr48gSxMwg)
+[![🕹️ OPEN THE LIVE INTERACTIVE SIMULATOR](https://img.shields.io/badge/🕹️_OPEN_THE_LIVE_INTERACTIVE_SIMULATOR-Click_to_try-10B981?style=for-the-badge)](https://samucamg.github.io/NebulaDrive/#simulador)
+
+[**🛒 View plans**](https://tutoria.br5.com.br/produtos/nebula-drive) · [**🆓 Try NebulaFTP for free**](https://github.com/samucamg/NebulaFTP) · [**🎬 Video**](https://youtu.be/2jr48gSxMwg)
 
 </div>
 
@@ -25,7 +27,7 @@
 > This repository is the product **showcase**: images, simulations, and documentation. The system is commercial and delivered
 > with a lifetime license per domain. The free and open-source edition is [**NebulaFTP**](https://github.com/samucamg/NebulaFTP).
 >
-> 🕹️ **[Try the interactive simulator in your browser →](https://samucamg.github.io/NebulaDrive/)**
+> 🕹️ **[Try the live interactive simulator in your browser →](https://samucamg.github.io/NebulaDrive/#simulador)**
 
 ---
 
