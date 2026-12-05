@@ -20,14 +20,14 @@
     (function () {
       document.documentElement.classList.add('js');
       try {
-        if (localStorage.getItem('nebula_theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
+        var saved = localStorage.getItem('nebula_theme');
+        if (saved === 'light' || saved === 'ocean') document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
   <style>
     :root { --bg:#06080D; --panel:#0E131B; --panel2:#131923; --line:#1C2430; --line2:#283242; --text:#F3F5F8; --muted:#A9B4C2; --em:#34D399; --em2:#10B981; --teal:#2DD4BF; --font:"Inter",system-ui,sans-serif; --display:"Bricolage Grotesque","Inter",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+    html[data-theme="ocean"] { --bg:#081121; --panel:#101d31; --panel2:#172842; --line:#263b56; --line2:#38546f; --text:#eef7ff; --muted:#afc4d9; --em:#70caff; --em2:#38bdf8; --teal:#5eead4; }
     html[data-theme="light"] { --bg:#F6F8F7; --panel:#FFFFFF; --panel2:#EFF3F1; --line:#CFD8D4; --line2:#B8C4BF; --text:#0E131B; --muted:#46525F; --em:#047857; --em2:#059669; --teal:#0D9488; }
 
     * { box-sizing: border-box; }
@@ -159,12 +159,10 @@
     .btn-lg { padding: 14px 26px; font-size: 0.98rem; }
 
     .theme-btn {
-      width: 38px;
       height: 38px;
       flex: none;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
+      padding: 0 10px;
+      border-radius: 999px;
       border: 1px solid var(--line2);
       background: var(--panel2);
       color: var(--text);
@@ -173,6 +171,7 @@
       line-height: 1;
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
     .theme-btn:hover { border-color: var(--em); transform: translateY(-1px); }
     .theme-btn .icon-sun { display: none; }
     html[data-theme="light"] .theme-btn .icon-sun { display: inline; }
@@ -596,10 +595,12 @@
         <a href="#comparativo">Comparativo</a>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
-          <span class="icon-moon" aria-hidden="true">🌙</span>
-          <span class="icon-sun" aria-hidden="true">☀️</span>
-        </button>
+        <label class="sr-only" for="theme-toggle">Tema da página</label>
+        <select class="theme-btn" id="theme-toggle" aria-label="Tema da página">
+          <option value="dark">Escuro</option>
+          <option value="light">Claro</option>
+          <option value="ocean">Oceano</option>
+        </select>
         <a class="btn btn-sm" href="https://github.com/samucamg/NebulaDrive" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-primary btn-sm" href="https://tutoria.br5.com.br/produtos/nebula-drive" target="_blank" rel="noopener">Ver planos</a>
         <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
@@ -660,6 +661,9 @@
           <button type="button" class="sim-chip" data-sim-open="3">🎧 Leitor com voz</button>
           <button type="button" class="sim-chip" data-sim-open="4">✨ Assistente de IA</button>
           <button type="button" class="sim-chip" data-sim-open="5">🚀 Instalação</button>
+          <button type="button" class="sim-chip" data-sim-open="6">🎬 Cinema</button>
+          <button type="button" class="sim-chip" data-sim-open="7">📝 Office</button>
+          <button type="button" class="sim-chip" data-sim-open="8">⚡ Multi-bot</button>
         </div>
         <div id="simulador-app"></div>
         <p class="sim-hint">Simulação ilustrativa no navegador — o sistema completo roda no seu próprio servidor.</p>
@@ -990,25 +994,17 @@
       var themeMeta = document.querySelector('meta[name="theme-color"]');
 
       function syncThemeMeta() {
-        var isLight = docEl.getAttribute('data-theme') === 'light';
-        if (themeMeta) themeMeta.setAttribute('content', isLight ? '#F6F8F7' : '#06080D');
-        if (themeBtn) {
-          themeBtn.setAttribute('aria-pressed', String(isLight));
-          themeBtn.setAttribute('title', isLight ? 'Mudar para tema escuro' : 'Mudar para tema claro');
-        }
+        var theme = docEl.getAttribute('data-theme') || 'dark';
+        if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#F6F8F7' : theme === 'ocean' ? '#081121' : '#06080D');
+        if (themeBtn) themeBtn.value = theme;
       }
       syncThemeMeta();
-
       if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          var nextLight = docEl.getAttribute('data-theme') !== 'light';
-          if (nextLight) {
-            docEl.setAttribute('data-theme', 'light');
-            try { localStorage.setItem('nebula_theme', 'light'); } catch (e) {}
-          } else {
-            docEl.removeAttribute('data-theme');
-            try { localStorage.setItem('nebula_theme', 'dark'); } catch (e) {}
-          }
+        themeBtn.addEventListener('change', function () {
+          var theme = themeBtn.value;
+          if (theme === 'dark') docEl.removeAttribute('data-theme');
+          else docEl.setAttribute('data-theme', theme);
+          try { localStorage.setItem('nebula_theme', theme); } catch (e) {}
           syncThemeMeta();
         });
       }

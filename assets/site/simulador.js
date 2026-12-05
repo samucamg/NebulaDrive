@@ -958,6 +958,77 @@
     pinta();
   }
 
+  /* Os módulos abaixo são demonstrações locais e não enviam dados. */
+  function abaCinema(p) {
+    var head = h('div', 'sim-head');
+    var title = h('div');
+    add(title, h('h3', 'sim-h2', 'Cinema em casa'), h('p', 'sim-sub', 'Escolha um filme e experimente os controles do player.'));
+    head.appendChild(title);
+    var player = h('div', 'sim-demo-player');
+    var nome = h('strong', null, 'Viagem à serra');
+    var estado = h('p', 'sim-sub', 'Pronto para reproduzir');
+    estado.setAttribute('aria-live', 'polite');
+    var playing = false;
+    var play = btn('▶ Reproduzir', 'sim-primary', function () {
+      playing = !playing;
+      play.textContent = playing ? '❚❚ Pausar' : '▶ Reproduzir';
+      estado.textContent = playing ? 'Reproduzindo demonstração de streaming' : 'Reprodução pausada';
+      player.classList.toggle('sim-playing', playing);
+    });
+    add(player, h('span', 'sim-demo-icon', '🎬'), nome, estado, play);
+    var filmes = h('div', 'sim-btn-row');
+    ['Viagem à serra', 'Aniversário da vó', 'Formatura'].forEach(function (filme) {
+      filmes.appendChild(btn(filme, 'sim-ghost', function () {
+        nome.textContent = filme; playing = false; play.textContent = '▶ Reproduzir';
+        estado.textContent = 'Pronto para reproduzir'; player.classList.remove('sim-playing');
+      }));
+    });
+    add(p, head, filmes, player);
+  }
+
+  function abaOffice(p) {
+    var title = h('div');
+    add(title, h('h3', 'sim-h2', 'Office online'), h('p', 'sim-sub', 'Edite o documento de exemplo nesta página.'));
+    var toolbar = h('div', 'sim-btn-row');
+    var editor = h('textarea', 'sim-demo-editor');
+    editor.setAttribute('aria-label', 'Documento de exemplo');
+    editor.value = 'Planejamento da viagem\n\nDestino: Serra\nDatas: fim de semana\n\nAnotações:';
+    var status = h('p', 'sim-note', 'Documento de demonstração');
+    status.setAttribute('aria-live', 'polite');
+    add(toolbar, btn('Documento', 'sim-ghost', function () { editor.value = 'Planejamento da viagem\n\nAnotações:'; status.textContent = 'Documento de exemplo aberto'; }),
+      btn('Planilha', 'sim-ghost', function () { editor.value = 'Item | Quantidade | Valor\nPassagens | 2 | R$ 0,00'; status.textContent = 'Planilha de exemplo aberta'; }),
+      btn('Apresentação', 'sim-ghost', function () { editor.value = 'Minha apresentação\n\nTítulo do primeiro slide'; status.textContent = 'Apresentação de exemplo aberta'; }),
+      btn('Salvar exemplo', 'sim-primary', function () { status.textContent = 'Alterações salvas nesta demonstração'; }));
+    add(p, title, toolbar, editor, status);
+  }
+
+  function abaBots(p) {
+    var ABA = 8;
+    var title = h('div');
+    add(title, h('h3', 'sim-h2', 'Envio paralelo com múltiplos bots'), h('p', 'sim-sub', 'Veja partes de um arquivo serem distribuídas entre bots em paralelo.'));
+    var rows = h('div', 'sim-demo-bots');
+    var states = [];
+    for (var i = 1; i <= 3; i++) {
+      var row = h('div', 'sim-upload');
+      var progress = progresso('Bot ' + i + ' · aguardando');
+      row.appendChild(progress.el); rows.appendChild(row); states.push(progress);
+    }
+    var start = btn('▶ Simular envio paralelo', 'sim-primary', function () {
+      paraAba(ABA); start.disabled = true;
+      states.forEach(function (progress, index) {
+        progress.set(0, 'Bot ' + (index + 1) + ' · enviando parte ' + (index + 1));
+        for (var step = 1; step <= 10; step++) {
+          (function (n) { later(ABA, function () {
+            progress.set(n * 10, 'Bot ' + (index + 1) + (n === 10 ? ' · parte concluída' : ' · enviando parte ' + (index + 1)));
+            if (index === 2 && n === 10) start.disabled = false;
+          }, t(n * 250 + index * 100)); })(step);
+        }
+      });
+    });
+    paradas[ABA] = function () { start.disabled = false; };
+    add(p, title, rows, start);
+  }
+
   /* ======================================================
      Montagem: janela, abas acessíveis, API pública
      ====================================================== */
@@ -967,7 +1038,10 @@
     ['🔗', 'Compartilhar', abaCompartilhar],
     ['🎧', 'Leitor com voz', abaLeitor],
     ['✨', 'Assistente de IA', abaIA],
-    ['🛠️', 'Instalação', abaInstalacao]
+    ['🛠️', 'Instalação', abaInstalacao],
+    ['🎬', 'Cinema', abaCinema],
+    ['📝', 'Office', abaOffice],
+    ['⚡', 'Multi-bot', abaBots]
   ];
   var tabs = [], panels = [], ativa = 0, montado = false;
 
