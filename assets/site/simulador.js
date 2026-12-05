@@ -960,30 +960,19 @@
 
   /* Os módulos abaixo são demonstrações locais e não enviam dados. */
   function abaCinema(p) {
-    var head = h('div', 'sim-head');
     var title = h('div');
-    add(title, h('h3', 'sim-h2', 'Cinema em casa'), h('p', 'sim-sub', 'Escolha um filme e experimente os controles do player.'));
-    head.appendChild(title);
+    add(title, h('h3', 'sim-h2', 'Cinema em casa'),
+      h('p', 'sim-sub', 'Reproduza o clipe de exemplo e use a linha do tempo. A origem no Telegram é simulada nesta demonstração.'));
     var player = h('div', 'sim-demo-player');
-    var nome = h('strong', null, 'Viagem à serra');
-    var estado = h('p', 'sim-sub', 'Pronto para reproduzir');
-    estado.setAttribute('aria-live', 'polite');
-    var playing = false;
-    var play = btn('▶ Reproduzir', 'sim-primary', function () {
-      playing = !playing;
-      play.textContent = playing ? '❚❚ Pausar' : '▶ Reproduzir';
-      estado.textContent = playing ? 'Reproduzindo demonstração de streaming' : 'Reprodução pausada';
-      player.classList.toggle('sim-playing', playing);
-    });
-    add(player, h('span', 'sim-demo-icon', '🎬'), nome, estado, play);
-    var filmes = h('div', 'sim-btn-row');
-    ['Viagem à serra', 'Aniversário da vó', 'Formatura'].forEach(function (filme) {
-      filmes.appendChild(btn(filme, 'sim-ghost', function () {
-        nome.textContent = filme; playing = false; play.textContent = '▶ Reproduzir';
-        estado.textContent = 'Pronto para reproduzir'; player.classList.remove('sim-playing');
-      }));
-    });
-    add(p, head, filmes, player);
+    var video = h('video', 'sim-demo-video');
+    video.controls = true;
+    video.preload = 'auto';
+    video.setAttribute('aria-label', 'Clipe de demonstração do Nébula Drive');
+    video.poster = 'assets/brand/midia.webp';
+    video.src = 'assets/media/cinema-exemplo.mp4';
+    add(player, video);
+    paradas[6] = function () { video.pause(); };
+    add(p, title, player);
   }
 
   function abaOffice(p) {
